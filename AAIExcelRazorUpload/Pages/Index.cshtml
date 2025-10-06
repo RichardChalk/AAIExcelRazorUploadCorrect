@@ -1,0 +1,18 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<form method="post" enctype="multipart/form-data" asp-page-handler="Upload">
+    <input type="file" asp-for="FileUpload" />
+    <button type="submit">Ladda upp Excelfil</button>
+</form>
+
+<form method="post" asp-page-handler="Ask">
+    <input type="hidden" asp-for="UploadedFileName" />
+    <input asp-for="UserQuestion" placeholder="Ställ din fråga" />
+    <button type="submit">Ställ fråga</button>
+</form>
+
+<div>@Model.ChatResponse</div>
